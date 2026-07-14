@@ -17,6 +17,10 @@ npm test
 npm run dev
 ```
 
+Open `http://localhost:3000`, choose a repository `.zip`, and run a scan. Uploads
+are limited to 20 MB, extracted into a temporary directory, and deleted after the
+masked findings have been saved.
+
 Quality checks:
 
 ```bash
@@ -66,6 +70,12 @@ npm run db:migrate -- --name <migration-name>
 Sentinel reduces common secret-exposure risks but cannot prove that a repository is
 secure. Treat every finding as sensitive, rotate exposed credentials, and use a dedicated
 secret manager. Never scan untrusted code with tools that execute it.
+
+Uploaded archives are validated before extraction: traversal paths and symlinks are
+rejected; archive entry, per-file, and expanded-size limits prevent resource abuse.
+Sentinel only reads text files and never stores uploaded source code.
+
+See [THREAT_MODEL.md](THREAT_MODEL.md) for the upload boundary and deployment risks.
 
 ## Workspace
 

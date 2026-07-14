@@ -18,5 +18,5 @@
 
 ## Decisions
 
-- MVP prioritizes local/uploaded secret scanning, CLI, scan history, and dashboard. OAuth, teams, payments, and advanced AI are roadmap work.
-- Upload scanning must validate ZIPs, prevent traversal, bound upload/file sizes, clean temporary extraction, and never persist raw repositories.
+- MVP includes uploaded secret scanning, CLI, scan history, and dashboard workflows. OAuth, teams, payments, and advanced AI are roadmap work.
+- Upload scanning accepts ZIPs up to 20 MB; it rejects traversal paths and symlinks, bounds archive entries/files/expanded size, cleans temporary extraction, and never persists raw repositories.

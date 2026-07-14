@@ -9,18 +9,20 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@sentinel/scanner": "*",
     "@prisma/adapter-better-sqlite3": "^7.8.0",
     "@prisma/client": "^7.8.0",
+    "@sentinel/scanner": "*",
     "better-sqlite3": "^12.11.1",
     "next": "16.2.10",
     "react": "19.2.7",
-    "react-dom": "19.2.7"
+    "react-dom": "19.2.7",
+    "yauzl": "^3.4.0"
   },
   "devDependencies": {
     "@types/better-sqlite3": "^7.6.13",
     "@types/node": "26.1.1",
     "@types/react": "19.2.17",
-    "@types/react-dom": "19.2.3"
+    "@types/react-dom": "19.2.3",
+    "@types/yauzl": "^3.4.0"
   }
 }
