@@ -14,7 +14,9 @@
     "format:check": "prettier --check .",
     "lint": "eslint .",
     "test": "npm run test --workspaces --if-present",
-    "typecheck": "npm run typecheck --workspace=@sentinel/scanner && npm run build --workspace=@sentinel/scanner && npm run typecheck --workspace=@sentinel/web && npm run typecheck --workspace=@sentinel/cli"
+    "typecheck": "npm run typecheck --workspace=@sentinel/scanner && npm run build --workspace=@sentinel/scanner && npm run typecheck --workspace=@sentinel/web && npm run typecheck --workspace=@sentinel/cli",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev"
   },
   "engines": {
     "node": ">=20"
@@ -25,6 +27,7 @@
     "globals": "17.7.0",
     "prettier": "3.9.5",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.63.0"
+    "typescript-eslint": "8.63.0",
+    "prisma": "^7.8.0"
   }
 }

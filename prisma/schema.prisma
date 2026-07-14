@@ -1,0 +1,44 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Scan {
+  id            String    @id @default(cuid())
+  projectName   String
+  status        String
+  createdAt     DateTime  @default(now())
+  completedAt   DateTime?
+  durationMs    Int?
+  filesScanned  Int       @default(0)
+  findingsCount Int       @default(0)
+  criticalCount Int       @default(0)
+  highCount     Int       @default(0)
+  mediumCount   Int       @default(0)
+  lowCount      Int       @default(0)
+  infoCount     Int       @default(0)
+  findings      Finding[]
+}
+
+model Finding {
+  id            String
+  scanId        String
+  ruleId        String
+  ruleName      String
+  severity      String
+  filePath      String
+  lineNumber    Int
+  columnStart   Int
+  columnEnd     Int
+  maskedValue   String
+  description   String
+  recommendation String
+  scan          Scan   @relation(fields: [scanId], references: [id], onDelete: Cascade)
+
+  @@id([scanId, id])
+  @@index([scanId])
+}

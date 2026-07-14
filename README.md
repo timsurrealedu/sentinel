@@ -41,6 +41,24 @@ Current rules cover AWS, GitHub, Slack, and Google keys; private keys; credentia
 database URLs; hardcoded passwords; JWTs; generic API keys; sensitive `.env` values;
 and suspicious high-entropy strings.
 
+## CLI
+
+Build the workspace, then scan a local directory:
+
+```bash
+npm run build
+node cli/dist/index.js scan ./my-project
+node cli/dist/index.js scan ./my-project --json
+```
+
+## Database
+
+SQLite is the local MVP default. Create or update the schema with:
+
+```bash
+npm run db:migrate -- --name <migration-name>
+```
+
 ## Security
 
 Sentinel reduces common secret-exposure risks but cannot prove that a repository is
@@ -51,9 +69,9 @@ secret manager. Never scan untrusted code with tools that execute it.
 
 - `apps/web` — Next.js application
 - `packages/scanner` — framework-independent scanner
-- `cli` — CLI package scaffold (implementation is Milestone 3)
+- `cli` — local repository scanner CLI
 
 ## Status
 
-Milestones 1–2 are complete. Persistence, uploads, CLI commands, and dashboard workflows
-are intentionally deferred to later milestones.
+Milestones 1–3 and persistence foundations are complete. Uploads and dashboard workflows
+are deferred to later milestones.
