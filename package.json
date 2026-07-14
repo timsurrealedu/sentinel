@@ -5,7 +5,8 @@
   "workspaces": [
     "packages/*",
     "apps/*",
-    "cli"
+    "cli",
+    "action"
   ],
   "scripts": {
     "build": "npm run build --workspaces --if-present",
@@ -14,7 +15,7 @@
     "format:check": "prettier --check .",
     "lint": "eslint .",
     "test": "npm run test --workspaces --if-present",
-    "typecheck": "npm run typecheck --workspace=@sentinel/scanner && npm run build --workspace=@sentinel/scanner && npm run typecheck --workspace=@sentinel/web && npm run typecheck --workspace=@sentinel/cli",
+    "typecheck": "npm run typecheck --workspace=@sentinel/scanner && npm run build --workspace=@sentinel/scanner && npm run typecheck --workspace=@sentinel/web && npm run typecheck --workspace=@sentinel/cli && npm run typecheck --workspace=@sentinel/action",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev"
   },

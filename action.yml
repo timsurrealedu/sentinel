@@ -1,0 +1,22 @@
+name: Sentinel
+description: Scan a checked-out workspace for exposed secrets.
+author: Sentinel
+inputs:
+  path:
+    description: Directory to scan, relative to the workspace.
+    required: false
+    default: .
+  fail-on:
+    description: "Fail when a finding is at least this severity: none, low, medium, high, or critical."
+    required: false
+    default: none
+outputs:
+  findings:
+    description: JSON array of masked findings.
+  files-scanned:
+    description: Number of scanned text files.
+  highest-severity:
+    description: Highest finding severity, or none.
+runs:
+  using: node20
+  main: action/dist/index.js

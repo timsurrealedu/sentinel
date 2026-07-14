@@ -1,6 +1,8 @@
 node_modules/
 .next/
 dist/
+!action/dist/
+!action/dist/**
 coverage/
 *.tsbuildinfo
 .env*

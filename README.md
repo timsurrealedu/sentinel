@@ -1,7 +1,6 @@
 # Sentinel
 
-Developer-focused secret scanner and security dashboard. It includes a reusable scanner,
-local CLI, and SQLite-backed scan persistence.
+Developer-focused secret scanner for GitHub Actions, local CLI, and a SQLite-backed dashboard.
 
 ## Requirements
 
@@ -56,6 +55,42 @@ node cli/dist/index.js scan ./my-project
 node cli/dist/index.js scan ./my-project --json
 ```
 
+## GitHub Action
+
+Scan pull requests and `main` with the repository action:
+
+```yaml
+name: Sentinel
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: <owner>/sentinel@v1
+        with:
+          path: .
+          fail-on: none
+```
+
+`path` defaults to `.`. `fail-on` accepts `none`, `low`, `medium`, `high`, or
+`critical`; `none` reports findings without failing CI. Outputs are `findings`
+(masked JSON), `files-scanned`, and `highest-severity`. The action scans only the
+checked-out workspace and creates file/line annotations plus a job summary.
+
+Use the CLI for the same local scan behavior. Review findings before enabling a
+gate: pattern scanners can flag test values, examples, or non-secret identifiers.
+Never unmask a finding in logs. If a finding is real, revoke/rotate the credential,
+remove it from history where appropriate, and replace it through a secret manager.
+
+Release immutable tags such as `v1.2.3`, then move the major tag (`v1`) to the
+latest compatible release so workflows can use `@v1`.
+
 ## Database
 
 SQLite is the local MVP default. Create or update the schema with:
@@ -85,5 +120,4 @@ See [THREAT_MODEL.md](THREAT_MODEL.md) for the upload boundary and deployment ri
 
 ## Status
 
-Milestones 1–3 and persistence foundations are complete. Uploads and dashboard workflows
-are deferred to later milestones.
+The scanner, CLI, dashboard foundation, and reusable GitHub Action are available.
