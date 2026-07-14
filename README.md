@@ -1,7 +1,7 @@
 # Sentinel
 
-Developer-focused secret scanner and security dashboard. Milestones 1–2 provide the
-TypeScript monorepo, Next.js shell, reusable scanner engine, and test suite.
+Developer-focused secret scanner and security dashboard. It includes a reusable scanner,
+local CLI, and SQLite-backed scan persistence.
 
 ## Requirements
 
@@ -12,6 +12,7 @@ TypeScript monorepo, Next.js shell, reusable scanner engine, and test suite.
 
 ```bash
 npm install
+npm run db:generate
 npm test
 npm run dev
 ```
@@ -56,6 +57,7 @@ node cli/dist/index.js scan ./my-project --json
 SQLite is the local MVP default. Create or update the schema with:
 
 ```bash
+npm run db:generate
 npm run db:migrate -- --name <migration-name>
 ```
 

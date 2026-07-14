@@ -14,7 +14,7 @@
 - Checks: `npm test`, `npm run typecheck`, `npm run lint`, `npm run format:check`, `npm run build`.
 - Web development: `npm run dev`.
 - CLI: `npm run build && node cli/dist/index.js scan <path> [--json]`.
-- Database: `npm run db:migrate -- --name <migration-name>`; the local default is `prisma/dev.db`.
+- Database: `npm run db:generate`, then `npm run db:migrate -- --name <migration-name>`; the local default is `prisma/dev.db`.
 
 ## Decisions
 
